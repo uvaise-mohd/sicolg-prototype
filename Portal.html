@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trade portal quick order · SicolG prototype</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00407D;text-decoration:none}a:hover{color:#002F5C}
+input,textarea{font:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.t th{text-align:left;font-weight:600;color:#4B5563;font-size:12px;padding:10px 12px;border-bottom:1px solid #E5E7EB;background:#F9FAFB}
+.t td{padding:11px 12px;border-bottom:1px solid #EEF0F3;color:#111827;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+
+</head>
+<body>
+<div role="note" style="background:#00305E;color:#FFFFFF;font:500 13px Inter,system-ui,sans-serif;padding:8px 16px;text-align:center">Clickable prototype for review · all orders, customers and prices are sample data · not a live system</div>
+
+<div style="min-height: 1000px; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <a href="Portal.html" style="display: flex; align-items: center"><img src="logo.png" alt="Sicol Global home" style="width: 110px; height: 48px; object-fit: contain; display: block"></a>
+      <nav aria-label="Account" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px">
+        <a href="Portal.html" style="color: #374151">All departments</a>
+        <a href="Portal.html" style="color: #00407D; font-weight: 600">Quick order</a>
+        <a href="Portal.html" style="color: #374151">Orders and invoices</a>
+        <a href="Portal.html" style="color: #374151">Quote lists</a>
+        <a href="Portal.html" style="color: #374151">Returns</a>
+        <a href="Portal.html" style="color: #374151">Basket (3)</a>
+      </nav>
+    </div>
+    <div style="height: 4px; background: #95AA21"></div>
+  </header>
+
+  <main style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 28px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <div>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700; color: #00305E">Quick order by part number</h1>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #4B5563">Signed in as Sam Reid, Northgate IT Ltd · your trade prices shown ex VAT</p>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px 16px; font-size: 13px; display: flex; gap: 20px; flex-wrap: wrap">
+        <span>Credit available <strong>£3,760</strong></span>
+        <span>Terms <strong>30 days</strong></span>
+        <span>Account manager <strong>Priya S.</strong></span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+      <section style="flex: 3 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+          <label for="paste" style="font-size: 14px; font-weight: 600">Paste SKU, MPN or EAN and quantity, one per line</label>
+          <textarea id="paste" rows="4" style="border: 1px solid #D1D5DB; border-radius: 8px; padding: 10px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; resize: vertical">SFP-10G-SR, 40
+GS-4210-24, 2
+101-61207, 50
+XYZ-0000, 5</textarea>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button style="height: 42px; padding: 0 18px; border-radius: 8px; border: 0; background: #00407D; color: #FFFFFF; font-size: 14px; font-weight: 600">Check prices and stock</button>
+            <button style="height: 42px; padding: 0 16px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; font-size: 14px">Upload CSV</button>
+            <button style="height: 42px; padding: 0 16px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; font-size: 14px">Repeat last order</button>
+          </div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; overflow-x: auto">
+          <table class="t" style="min-width: 640px">
+            <thead><tr><th scope="col" style="width: 38%">Product</th><th scope="col" style="width: 10%; text-align: right">Qty</th><th scope="col" style="width: 24%">Availability</th><th scope="col" style="width: 14%; text-align: right">Your price</th><th scope="col" style="width: 14%; text-align: right">Line ex VAT</th></tr></thead>
+            <tbody>
+              <tr><td>10GBase-SR SFP+ transceiver<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4B5563">SFP-10G-SR</div></td><td style="text-align: right">40</td><td style="color: #166534; font-weight: 500">128 in stock · next day</td><td style="text-align: right">£16.90</td><td style="text-align: right">£676.00</td></tr>
+              <tr><td>Managed switch, 24 × GbE + 4 × SFP+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4B5563">GS-4210-24</div></td><td style="text-align: right">2</td><td style="color: #166534; font-weight: 500">4 in stock · next day</td><td style="text-align: right">£243.46</td><td style="text-align: right">£486.92</td></tr>
+              <tr><td>Cat6A patch cable, 2 m<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4B5563">101-61207</div></td><td style="text-align: right">50</td><td style="color: #166534; font-weight: 500">500+ in stock · next day</td><td style="text-align: right">£2.40</td><td style="text-align: right">£120.00</td></tr>
+              <tr><td style="color: #991B1B">XYZ-0000 not found</td><td style="text-align: right">5</td><td><a href="Portal.html">Ask us to source it</a></td><td style="text-align: right">n/a</td><td style="text-align: right">n/a</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 17px">Order summary</h2>
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #4B5563">3 lines</span><span>£1,282.92</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #4B5563">Delivery</span><span>Free over £250</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #4B5563">VAT 20%</span><span>£256.58</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; border-top: 1px solid #E5E7EB; padding-top: 12px"><span>Total</span><span>£1,539.50</span></div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Your PO reference
+          <input value="NG-7802" style="height: 40px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 12px; font-size: 14px; font-weight: 400">
+        </label>
+        <a href="OrderDetail.html" style="height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #00407D; color: #FFFFFF; font-size: 15px; font-weight: 600">Place order on account</a>
+        <a href="Quote.html" style="height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid #D1D5DB; color: #111827; font-size: 14px; font-weight: 500">Save as quote request</a>
+        <p style="margin: 0; font-size: 12px; color: #4B5563">Order by 4 pm for next-day dispatch on stocked items.</p>
+      </aside>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
