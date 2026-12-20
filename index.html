@@ -4,152 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Admin dashboard · SicolG prototype</title>
-
+<title>SicolG back office · working prototype</title>
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-body{margin:0}
-a{color:#00407D;text-decoration:none}a:hover{color:#002F5C}
-.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
-.t th{text-align:left;font-weight:600;color:#4B5563;font-size:12px;padding:10px 14px;border-bottom:1px solid #E5E7EB;background:#F9FAFB}
-.t td{padding:11px 14px;border-bottom:1px solid #EEF0F3;color:#111827;vertical-align:middle}
-.t tbody tr:last-child td{border-bottom:0}
-@media (max-width:860px){
-[style*="min-height: 1000px; display: flex; flex-wrap: wrap"]{min-height:0!important}
-[style*="min-height: 1000px; display: flex; flex-wrap: wrap"]>*:first-child{flex:1 1 100%;width:100%}
-nav[aria-label="Admin"]{width:100%!important;min-height:0!important;flex-direction:row!important;overflow-x:auto;align-items:center;padding:8px 12px!important;border-right:0!important;border-bottom:1px solid #E5E7EB}
-nav[aria-label="Admin"]>div:first-child{padding:0 8px 0 0!important;border-bottom:0!important;margin:0!important;flex:none}
-nav[aria-label="Admin"]>div:first-child img{width:84px!important;height:36px!important}
-nav[aria-label="Admin"]>div:first-child span,nav[aria-label="Admin"]>div:last-child{display:none!important}
-nav[aria-label="Admin"]>a{flex:none;white-space:nowrap}
-main{padding:16px!important}
-h1{font-size:20px!important}
-[style*="repeat(4"],[style*="repeat(6"],[style*="repeat(3"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-[style*="repeat(2"]{grid-template-columns:minmax(0,1fr)!important}
-label[style*="width: 300px"]{width:100%!important}
-}
-@media (max-width:520px){
-[style*="repeat(3"]{grid-template-columns:minmax(0,1fr)!important}
-header a,header button{flex:1 1 auto;justify-content:center}
-}
-</style>
-
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div role="note" style="background:#00305E;color:#FFFFFF;font:500 13px Inter,system-ui,sans-serif;padding:8px 16px;text-align:center">Clickable prototype for review · all orders, customers and prices are sample data · not a live system</div>
-
-<div style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827">
-  <nav aria-label="Admin" style="width: 232px; min-height: 1000px; box-sizing: border-box; background: #FFFFFF; color: #374151; border-right: 1px solid #E5E7EB; font-family: Inter, system-ui, sans-serif; padding: 20px 14px; display: flex; flex-direction: column; gap: 4px">
-  <div style="display: flex; flex-direction: column; gap: 8px; padding: 4px 10px 18px; border-bottom: 1px solid #EEF0F3; margin-bottom: 10px">
-    <img src="logo.png" alt="Sicol" style="width: 120px; height: 52px; object-fit: contain; object-position: left; display: block">
-    <span style="font-size: 11.5px; font-weight: 600; color: #00407D; letter-spacing: 0.04em; text-transform: uppercase">Admin · trade back office</span>
+<div id="banner" class="noprint">Working prototype · real catalogue figures and products from sicolg.co.uk · orders, customers and costs are sample data · changes are saved in this browser <button data-action="reset">Reset demo</button></div>
+<div id="app">
+  <aside id="side" aria-label="Main menu"></aside>
+  <div id="mainwrap">
+    <header id="top"></header>
+    <main id="view" tabindex="-1"></main>
   </div>
-  <a href="index.html" style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; min-height: 20px; background: #E8EFF7; color: #00407D; font-weight: 600; box-shadow: inset 3px 0 0 #95AA21" aria-current="page">Dashboard</a>
-<a href="Products.html" style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; min-height: 20px; color: #374151; font-weight: 400">Products</a>
-<a href="Import.html" style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; min-height: 20px; color: #374151; font-weight: 400">Imports and exports</a>
-<a href="Pricing.html" style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; min-height: 20px; color: #374151; font-weight: 400">Pricing and stock</a>
-<a href="Orders.html" style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; min-height: 20px; color: #374151; font-weight: 400">Orders</a>
-<a href="Returns.html" style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; min-height: 20px; color: #374151; font-weight: 400">Returns / RMA</a>
-<a href="Customer.html" style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; min-height: 20px; color: #374151; font-weight: 400">Customers</a>
-<a href="Quote.html" style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; min-height: 20px; color: #374151; font-weight: 400">Quotes</a>
-<a href="Integrations.html" style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; min-height: 20px; color: #374151; font-weight: 400">Plugins</a>
-<a href="Portal.html" style="display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; text-decoration: none; min-height: 20px; color: #374151; font-weight: 400">Trade portal (preview)</a>
-
-  <div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #EEF0F3; display: flex; flex-direction: column; gap: 2px">
-    <span style="color: #111827; font-size: 13px; font-weight: 500">Signed in as Admin</span>
-    <span style="font-size: 11.5px; color: #4B5563">Role: Owner · 2FA on</span>
-  </div>
-</nav>
-  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
-    <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-      <div>
-        <h1 style="margin: 0; font-size: 24px; font-weight: 700">Dashboard</h1>
-        <p style="margin: 4px 0 0; font-size: 14px; color: #4B5563">Sunday 20 December 2026 · catalogue last synced 14:02</p>
-      </div>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap">
-        <label style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 12px; height: 40px; width: 300px; box-sizing: border-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-          <input aria-label="Search" placeholder="Search SKU, MPN, EAN, order, customer" style="border: 0; outline: none; font: inherit; font-size: 13px; flex: 1; min-width: 0">
-        </label>
-        <a href="Import.html" style="height: 40px; padding: 0 16px; display: flex; align-items: center; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #111827; font-size: 14px; font-weight: 500">Import CSV</a>
-        <a href="ProductEdit.html" style="height: 40px; padding: 0 16px; display: flex; align-items: center; border-radius: 8px; background: #00407D; color: #FFFFFF; font-size: 14px; font-weight: 600">New product</a>
-      </div>
-    </header>
-
-    <section aria-label="Key figures" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
-      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px">
-        <div style="font-size: 13px; color: #4B5563">Orders today</div>
-        <div style="font-size: 28px; font-weight: 700; margin-top: 6px">[42]</div>
-        <div style="font-size: 12px; color: #4B5563; margin-top: 4px">[31 trade · 11 retail]</div>
-      </div>
-      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px">
-        <div style="font-size: 13px; color: #4B5563">Sales today, ex VAT</div>
-        <div style="font-size: 28px; font-weight: 700; margin-top: 6px">£[18,420]</div>
-        <div style="font-size: 12px; color: #4B5563; margin-top: 4px">Gross margin [17.8%]</div>
-      </div>
-      <a href="Orders.html" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px; color: #111827">
-        <div style="font-size: 13px; color: #4B5563">Awaiting dispatch</div>
-        <div style="font-size: 28px; font-weight: 700; margin-top: 6px">[19]</div>
-        <div style="font-size: 12px; color: #B45309; margin-top: 4px">[6] must ship before 16:00 cut-off</div>
-      </a>
-      <a href="Products.html" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px; color: #111827">
-        <div style="font-size: 13px; color: #4B5563">Live products</div>
-        <div style="font-size: 28px; font-weight: 700; margin-top: 6px">190,110</div>
-        <div style="font-size: 12px; color: #4B5563; margin-top: 4px">8 departments · [173,906] in stock</div>
-      </a>
-    </section>
-
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-      <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-        <h2 style="margin: 0 0 4px; font-size: 16px">Needs attention</h2>
-        <a href="Integrations.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 8px; background: #FEF2F2; color: #991B1B; font-size: 14px"><span>Supplier feed failed at 06:00: file missing on FTP</span><span style="font-weight: 600">Fix</span></a>
-        <a href="Customer.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 8px; background: #F9FAFB; color: #111827; font-size: 14px"><span>[7] trade account applications to review</span><span style="color: #00407D; font-weight: 600">Review</span></a>
-        <a href="Returns.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 8px; background: #F9FAFB; color: #111827; font-size: 14px"><span>[5] returns received, waiting for inspection</span><span style="color: #00407D; font-weight: 600">Inspect</span></a>
-        <a href="Pricing.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 8px; background: #F9FAFB; color: #111827; font-size: 14px"><span>[38] products below the 8% minimum margin</span><span style="color: #00407D; font-weight: 600">Reprice</span></a>
-        <a href="Customer.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 8px; background: #FFFBEB; color: #92400E; font-size: 14px"><span>[3] credit accounts over limit or overdue, orders on hold</span><span style="font-weight: 600">Open</span></a>
-        <a href="Quote.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 8px; background: #F9FAFB; color: #111827; font-size: 14px"><span>[4] quote requests waiting for prices</span><span style="color: #00407D; font-weight: 600">Quote</span></a>
-      </section>
-
-      <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
-        <div style="display: flex; justify-content: space-between; align-items: center">
-          <h2 style="margin: 0; font-size: 16px">Supplier feed runs</h2>
-          <a href="Integrations.html" style="font-size: 13px; font-weight: 500">All feeds</a>
-        </div>
-        <div style="overflow-x: auto; border: 1px solid #E5E7EB; border-radius: 8px">
-          <table class="t">
-            <thead><tr><th scope="col" style="width: 34%">Feed</th><th scope="col" style="width: 18%">Run</th><th scope="col" style="width: 26%">Rows changed</th><th scope="col" style="width: 22%">Status</th></tr></thead>
-            <tbody>
-              <tr><td>Supplier A · stock and cost</td><td>14:00</td><td>3,214 stock · 486 cost</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #ECFDF3; color: #166534; font-size: 12px; font-weight: 600">OK</span></td></tr>
-              <tr><td>Supplier A · stock and cost</td><td>12:00</td><td>2,977 stock · 120 cost</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #ECFDF3; color: #166534; font-size: 12px; font-weight: 600">OK</span></td></tr>
-              <tr><td>Supplier B · full catalogue</td><td>06:00</td><td>0</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FEF2F2; color: #991B1B; font-size: 12px; font-weight: 600">Failed</span></td></tr>
-              <tr><td>Supplier A · full catalogue</td><td>02:00</td><td>412 new · 96 retired</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FFFBEB; color: #92400E; font-size: 12px; font-weight: 600">Review 412</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="margin: 0; font-size: 12px; color: #4B5563">A run is paused automatically if more than 5% of prices move at once.</p>
-      </section>
-    </div>
-
-    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
-      <div style="display: flex; justify-content: space-between; align-items: center">
-        <h2 style="margin: 0; font-size: 16px">Latest orders</h2>
-        <a href="Orders.html" style="font-size: 13px; font-weight: 500">All orders</a>
-      </div>
-      <div style="overflow-x: auto; border: 1px solid #E5E7EB; border-radius: 8px">
-        <table class="t">
-          <thead><tr><th scope="col" style="width: 14%">Order</th><th scope="col" style="width: 26%">Customer</th><th scope="col" style="width: 14%">Placed</th><th scope="col" style="width: 16%">Payment</th><th scope="col" style="width: 16%">Fulfilment</th><th scope="col" style="width: 14%; text-align: right">Total inc VAT</th></tr></thead>
-          <tbody>
-            <tr><td><a href="OrderDetail.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px">SO-104233</a></td><td>Northgate IT Ltd <span style="color: #4B5563">· trade</span></td><td>14:21</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #EFF6FF; color: #1E40AF; font-size: 12px; font-weight: 600">On account</span></td><td>Picking</td><td style="text-align: right">£2,862.24</td></tr>
-            <tr><td><a href="OrderDetail.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px">SO-104232</a></td><td>J. Patel</td><td>14:05</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #ECFDF3; color: #166534; font-size: 12px; font-weight: 600">Paid</span></td><td>Awaiting supplier</td><td style="text-align: right">£318.00</td></tr>
-            <tr><td><a href="OrderDetail.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px">SO-104231</a></td><td>Brightwell Schools Trust <span style="color: #4B5563">· trade</span></td><td>13:48</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #ECFDF3; color: #166534; font-size: 12px; font-weight: 600">Paid</span></td><td>Shipped</td><td style="text-align: right">£1,276.80</td></tr>
-            <tr><td><a href="OrderDetail.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px">SO-104230</a></td><td>Harbour AV Services <span style="color: #4B5563">· trade</span></td><td>13:10</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FFFBEB; color: #92400E; font-size: 12px; font-weight: 600">Credit hold</span></td><td>On hold</td><td style="text-align: right">£6,904.20</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
 </div>
-
+<div id="modal"></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="v-overview.js"></script>
+<script src="v-catalogue.js"></script>
+<script src="v-sales.js"></script>
+<script src="v-system.js"></script>
+<script>App.render();</script>
 </body>
 </html>
