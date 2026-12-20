@@ -16,6 +16,24 @@ a{color:#00407D;text-decoration:none}a:hover{color:#002F5C}
 .t td{padding:10px 12px;border-bottom:1px solid #EEF0F3;color:#111827;vertical-align:middle}
 .t tbody tr:last-child td{border-bottom:0}
 select,input{font:inherit}
+@media (max-width:860px){
+[style*="min-height: 1000px; display: flex; flex-wrap: wrap"]{min-height:0!important}
+[style*="min-height: 1000px; display: flex; flex-wrap: wrap"]>*:first-child{flex:1 1 100%;width:100%}
+nav[aria-label="Admin"]{width:100%!important;min-height:0!important;flex-direction:row!important;overflow-x:auto;align-items:center;padding:8px 12px!important;border-right:0!important;border-bottom:1px solid #E5E7EB}
+nav[aria-label="Admin"]>div:first-child{padding:0 8px 0 0!important;border-bottom:0!important;margin:0!important;flex:none}
+nav[aria-label="Admin"]>div:first-child img{width:84px!important;height:36px!important}
+nav[aria-label="Admin"]>div:first-child span,nav[aria-label="Admin"]>div:last-child{display:none!important}
+nav[aria-label="Admin"]>a{flex:none;white-space:nowrap}
+main{padding:16px!important}
+h1{font-size:20px!important}
+[style*="repeat(4"],[style*="repeat(6"],[style*="repeat(3"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+[style*="repeat(2"]{grid-template-columns:minmax(0,1fr)!important}
+label[style*="width: 300px"]{width:100%!important}
+}
+@media (max-width:520px){
+[style*="repeat(3"]{grid-template-columns:minmax(0,1fr)!important}
+header a,header button{flex:1 1 auto;justify-content:center}
+}
 </style>
 
 </head>
